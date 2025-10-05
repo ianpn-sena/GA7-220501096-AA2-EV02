@@ -11,7 +11,7 @@
             
             %>
                 {
-                    "id": "<%= user.getId() %>",
+                    "id": <%= user.getId() %>,
                     "idNumber": "<%= user.getIdNumber() %>",
                     "email": "<%= user.getEmail() %>",
                     "firstName": "<%= user.getFirstName() %>",

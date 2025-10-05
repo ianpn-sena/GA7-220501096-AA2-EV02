@@ -52,6 +52,7 @@ public class UsersServlet extends HttpServlet {
         userController.createUser(user);
         
         RequestDispatcher dispatcher = request.getRequestDispatcher("jsp/users_created.jsp");
+        request.setAttribute("user", user);
         dispatcher.forward(request, response);
     }
 
