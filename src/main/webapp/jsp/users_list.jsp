@@ -1,26 +1,36 @@
 <%@page import="com.jmteamconsulting.sgps.models.User"%>
 <%@page import="java.util.List"%>
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>JSP Page</title>
-    </head>
-    <body>
-        <h1>Hello World!</h1>
-        <p>Users list page.</p>
+<%@page contentType="application/json" pageEncoding="UTF-8"%>
+[
+    <%
+        List<User> users = (List<User>) request.getAttribute("users");
+        User user;
         
-        <ul>
-            <%
-                List<User> users = (List<User>) request.getAttribute("users");
-
-                for (User user: users) {
+        for (int i = 0; i < users.size(); i++) {
+            user = users.get(i);
+            
             %>
-                <li><%= user.getIdNumber() %></li>
-            <%
+                {
+                    "id": "<%= user.getId() %>",
+                    "idNumber": "<%= user.getIdNumber() %>",
+                    "email": "<%= user.getEmail() %>",
+                    "firstName": "<%= user.getFirstName() %>",
+                    "middleName": "<%= user.getMiddleName() %>",
+                    "firstLastName": "<%= user.getFirstLastName() %>",
+                    "secondLastName": "<%= user.getSecondLastName() %>",
+                    "phoneNumber": "<%= user.getPhoneNumber() %>",
+                    "country": "<%= user.getCountry() %>",
+                    "department": "<%= user.getDepartment() %>",
+                    "city": "<%= user.getCity() %>",
+                    "address1": "<%= user.getAddress1() %>",
+                    "address2": "<%= user.getAddress2() %>",
+                    "zipCode": "<%= user.getZipCode() %>"
                 }
-            %>
-        </ul>
-    </body>
-</html>
+            <%
+                
+            if (i < users.size() - 1) {
+                %>,<%             
+            }
+        }
+    %>
+]

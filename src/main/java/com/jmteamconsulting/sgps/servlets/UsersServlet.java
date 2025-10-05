@@ -13,7 +13,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.util.Arrays;
 import java.util.List;
 
-@WebServlet("/ususarios")
+@WebServlet("/usuarios")
 @MultipartConfig
 public class UsersServlet extends HttpServlet {
     UserController userController = new UserController();
@@ -21,13 +21,11 @@ public class UsersServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        RequestDispatcher dispatcher = request.getRequestDispatcher("jsp/users_list.jsp");
-        List<User> users = Arrays.asList(
-            new User(1L, "1143358333", "ianpinedanieto@gmail.com", "Ian", null, "Pineda", "Nieto", "3225143936", "Colombia", "Bolívar", "Cartagena", "Dirección", null, "130005"),
-            new User(2L, "45445137", "maronipe@gmail.com", "María", "Del Rosario", "Nieto", "Pérez", "3220000000", "Colombia", "Bolívar", "Cartagena", "Dirección", null, "130005")
-        );
+        List<User> users = userController.getUsers();
         
+        RequestDispatcher dispatcher = request.getRequestDispatcher("jsp/users_list.jsp");        
         request.setAttribute("users", users);
+        
         dispatcher.forward(request, response);
     }
 
